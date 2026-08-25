@@ -169,17 +169,21 @@ const Header = () => {
                   </button>
                   <button
                     onClick={async () => {
-                      try {
-                        clearWishlistLocal();
-                        clearCartLocal();
-                        await getLogout();
-                        localStorage.clear();
-                        toast.success("Logged out successfully");
-                        navigate("/");
-                      } catch {
-                        toast.error("Logout failed");
-                      }
-                    }}
+  try {
+    clearWishlistLocal();
+    clearCartLocal();
+
+    await getLogout();
+
+    toast.success("Logged out successfully");
+  } catch (error) {
+    console.error("Logout API failed:", error);
+  } finally {
+    localStorage.clear();
+    setUser(null);
+    navigate("/");
+  }
+}}
                     className="w-full text-left px-4 py-2 hover:bg-[#BEDCD0] text-[#1D9C7A]"
                   >
                     Logout
