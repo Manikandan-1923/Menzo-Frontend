@@ -3,7 +3,7 @@
 import React from "react";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import contactLogo from "../assets/Logoforcontact.png"
+import contactLogo from "../assets/LogoforContact.png"
 import { createContact } from "../Api/interceptor";
 import { toast } from "react-toastify";
 
